@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Galeri Kelas</title>
+
+<style>
+body {
+    margin: 0;
+    background: #111;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* WRAPPER UTAMA */
+#lock-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#lock-container:hover {
+    transform: scale(1.05);
+}
+
+/* FOTO LOCK LANDSCAPE */
+#lock-img {
+    width: 280px;       /* FOTO MELEBAR */
+    height: 160px;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: transform 0.3s;
+    box-shadow: 0 0 25px rgba(0,255,174,0.4);
+}
+
+/* EFEK TEKAN */
+#lock-container:active #lock-img {
+    transform: scale(0.95);
+}
+
+#text {
+    font-size: 22px;
+    opacity: 0.8;
+}
+
+/* LOADING */
+#loading-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.loader {
+    width: 70px;
+    height: 70px;
+    border: 6px solid #444;
+    border-top: 6px solid #00ffae;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="lock-container">
+    <img src="3c.jpg" id="lock-img">
+    <div id="text">Klik untuk masuk</div>
+</div>
+
+<div id="loading-screen">
+    <div class="loader"></div>
+    <p>Membuka galeri...</p>
+</div>
+
+<audio id="unlockSound" src="unlock.mp3"></audio>
+<audio id="loadingSound" src="loading.mp3"></audio>
+
+<script>
+const lock = document.getElementById("lock-container");
+const loading = document.getElementById("loading-screen");
+const unlockSound = document.getElementById("unlockSound");
+const loadingSound = document.getElementById("loadingSound");
+
+lock.onclick = () => {
+    unlockSound.play();
+    lock.style.display = "none";
+    loading.style.display = "flex";
+
+    setTimeout(() => loadingSound.play(), 300);
+
+    setTimeout(() => {
+        window.location.href = "menu.html";
+    }, 2500);
+};
+</script>
+
+</body>
+</html>

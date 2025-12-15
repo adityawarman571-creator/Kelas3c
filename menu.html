@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Menu Galeri Kelas</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: -1;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+.sound-btn {
+  margin-bottom: 30px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 25px;
+  background: #00ffae;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.menu {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.menu a {
+  width: 220px;
+  height: 150px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  transform: scale(1.08);
+  background: rgba(255,255,255,0.2);
+}
+
+.icon {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO BACKGROUND -->
+<video id="bgVideo" autoplay muted loop playsinline>
+  <source src="3c.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="container">
+  <h1>Galeri Kelas Kita</h1>
+
+  <!-- TOMBOL AKTIFKAN SUARA -->
+  <button class="sound-btn" onclick="aktifkanSuara()">
+    🔊 Aktifkan Suara
+  </button>
+
+  <div class="menu">
+    <a href="momen.html">📸 Momen</a>
+    <a href="personil.html">🧍‍♂️ Personil</a>
+    <a href="kegiatan.html">🎉 Kegiatan</a>
+  </div>
+</div>
+
+<script>
+function aktifkanSuara() {
+  const video = document.getElementById("bgVideo");
+  video.muted = false;
+  video.volume = 0.5; // atur volume (0.0 - 1.0)
+}
+</script>
+
+</body>
+</html>
